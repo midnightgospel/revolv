@@ -1,4 +1,4 @@
-// Snow and lights through December 31, 2026, confetti January 1 to 3, 2027, by the visitor's own clock.
+// Snow and lights through December 31, 2026, confetti and sparklers January 1 to 3, 2027, by the visitor's own clock.
 // After that this file does nothing. To see another day, add ?day=2027-01-01 to the address.
 (() => {
   const asked = /^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('day') || '')
@@ -20,8 +20,15 @@
 @keyframes twinkle{from{opacity:1}55%{opacity:.95}to{opacity:.3}}
 @media(max-width:760px){.lights ~ main .hero{padding-top:20px}}
 .strand{position:relative;height:0}
+.spark{position:absolute;pointer-events:none}
+.greeting .spark{left:100%;bottom:-14px;width:210px;height:190px}
+.strand .spark{left:-24px;bottom:0;width:calc(100% + 48px);height:170px}
+@media(max-width:760px){.greeting .spark{width:150px;height:120px}.hero:has(.spark){padding-top:44px}}
 .strand .lights{top:-6px}
 .strand + .tiles{margin-top:84px}
+.strand.lit{top:110px}
+.strand.lit + .tiles{margin-top:110px}
+.words .greeting{position:relative;width:fit-content}
 @media(prefers-reduced-motion:reduce){.lights g{animation:none}}`
   document.head.append(style)
 
@@ -30,10 +37,82 @@
   greeting.textContent = party ? 'happy 2027' : from(2026, 12, 26) ? 'happy holidays' : 'merry christmas'
   document.querySelector('.hero .words').prepend(greeting)
 
+  const strand = document.createElement('div')
+  strand.className = party ? 'strand lit' : 'strand'
+  document.querySelector('.tiles').before(strand)
+
+  // Sparklers: a pair beside the greeting and a row standing on the tiles. Each tip throws short gold sparks.
+  if (party) {
+    const light = (home, sticks) => {
+      const sheet = document.createElement('canvas'), ink = sheet.getContext('2d')
+      sheet.className = 'spark'
+      sheet.setAttribute('aria-hidden', 'true')
+      home.append(sheet)
+      let set = []
+      const size = () => {
+        const sharp = Math.min(devicePixelRatio || 1, 2), w = sheet.clientWidth, h = sheet.clientHeight
+        sheet.width = w * sharp
+        sheet.height = h * sharp
+        ink.setTransform(sharp, 0, 0, sharp, 0, 0)
+        set = sticks(w, h).map(([x, lean, tall]) => ({ x, y: h, tx: x + Math.sin(lean) * tall, ty: h - Math.cos(lean) * tall, reach: h * .32, sparks: [] }))
+      }
+      const draw = step => {
+        ink.clearRect(0, 0, sheet.clientWidth, sheet.clientHeight)
+        ink.lineCap = 'round'
+        for (const s of set) {
+          ink.globalCompositeOperation = 'source-over'
+          ink.lineWidth = 2
+          ink.strokeStyle = '#6a6a6a'
+          ink.beginPath()
+          ink.moveTo(s.x, s.y)
+          ink.lineTo(s.tx, s.ty)
+          ink.stroke()
+          ink.globalCompositeOperation = 'lighter'
+          const glow = ink.createRadialGradient(s.tx, s.ty, 0, s.tx, s.ty, s.reach * .8)
+          glow.addColorStop(0, 'rgba(255,236,190,.95)')
+          glow.addColorStop(.12, 'rgba(255,196,90,.5)')
+          glow.addColorStop(1, 'rgba(240,163,10,0)')
+          ink.fillStyle = glow
+          ink.fillRect(s.tx - s.reach, s.ty - s.reach, s.reach * 2, s.reach * 2)
+          for (let i = 0; i < 3; i++) s.sparks.push({ a: Math.random() * 6.3, far: s.reach * (.45 + Math.random() * .65), age: 0, life: .25 + Math.random() * .35 })
+          s.sparks = s.sparks.filter(k => (k.age += step / k.life) < 1)
+          for (const k of s.sparks) {
+            const out = k.far * (1 - (1 - k.age) ** 2), tail = Math.max(0, out - k.far * .3), drop = k.age * k.age * 7
+            const cos = Math.cos(k.a), sin = Math.sin(k.a)
+            ink.globalAlpha = 1 - k.age * k.age
+            ink.lineWidth = 1.3
+            ink.strokeStyle = k.age < .4 ? '#fff3d0' : '#ffc14d'
+            ink.beginPath()
+            ink.moveTo(s.tx + cos * tail, s.ty + sin * tail + drop * .6)
+            ink.lineTo(s.tx + cos * out, s.ty + sin * out + drop)
+            ink.stroke()
+          }
+          ink.globalAlpha = 1
+        }
+      }
+      const pose = () => { size(); for (let i = 0; i < 12; i++) draw(.03) }
+      pose()
+      let wide = innerWidth
+      addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; pose() } })
+      if (still) return
+      let seen = true, last = 0
+      new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting }).observe(sheet)
+      const burn = time => {
+        requestAnimationFrame(burn)
+        if (!seen || time - last < 30) return
+        draw(Math.min(time - last, 60) / 1000)
+        last = time
+      }
+      requestAnimationFrame(burn)
+    }
+    light(greeting, (w, h) => [[w * .42, -.3, h * .5], [w * .42, .42, h * .64]])
+    light(strand, (w, h) => {
+      const n = Math.max(3, Math.min(6, Math.round(w / 200)))
+      return Array.from({ length: n }, (_, i) => [24 + (i + .5) * (w - 48) / n, [-.16, .1, .2, -.08][i % 4], h * [.5, .64, .56][i % 3]])
+    })
+  }
+
   if (!party) {
-    const strand = document.createElement('div')
-    strand.className = 'strand'
-    document.querySelector('.tiles').before(strand)
     const rows = [document.body, strand].map(home => {
       const row = document.createElement('div')
       row.className = 'lights'
