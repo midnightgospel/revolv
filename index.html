@@ -12,34 +12,71 @@
 </head>
 <body>
 <main>
-<section class="hero">
-<div>
+<section class="hero stage">
+<div class="wall" aria-hidden="true"></div>
+<div class="words">
 <h1 class="wordmark">revolv<span>.</span></h1>
 <p class="lead">Your music, podcasts and radio in one player for iPhone.</p>
 <p class="quiet">Revolv is in testing and isn’t on the App Store yet.</p>
 </div>
-<div class="pair">
-<div class="phone"><img src="shots/home.webp" width="640" height="1391" alt="The Revolv start screen: collection, podcasts, radio and settings over a wall of album covers"></div>
-<div class="phone"><img src="shots/playing.webp" width="640" height="1391" alt="The now playing screen with album art, playback buttons and a progress bar"></div>
+<div class="rig">
+<div class="phone back"><div class="face"><img src="shots/home.webp" width="640" height="1391" alt="The Revolv start screen: collection, podcasts, radio and settings over a wall of album covers"><i class="tint" style="--m:url(shots/home-tint.webp)"></i></div></div>
+<div class="phone front"><div class="face"><img src="shots/playing.webp" width="640" height="1391" alt="The now playing screen with album art, playback buttons and a progress bar"><i class="tint" style="--m:url(shots/playing-tint.webp)"></i><div class="scr song" aria-hidden="true"><i></i><b>1:37</b></div></div></div>
 </div>
 </section>
 <ul class="tiles">
-<li class="wide accent"><h2>your collection</h2><p>Play the music files on your device, or stream and download from your own Jellyfin, Subsonic or Emby server.</p></li>
-<li class="icon" aria-hidden="true"></li>
-<li><h2>podcasts</h2><p>Follow shows and download episodes.</p></li>
-<li><h2>radio</h2><p>Find stations from around the world.</p></li>
-<li><h2>elsewhere</h2><p>CarPlay, Apple Watch and widgets.</p></li>
-<li class="wide"><h2>private</h2><p>No Revolv account, no ads, no analytics and no tracking. <a href="privacy/">Read the privacy policy</a></p></li>
+<li class="live wide accent"><div class="card"><div class="side"><h2>your collection</h2><p>Play the files on your iPhone, or stream from your own Jellyfin, Navidrome, Subsonic or Emby server.</p></div><div class="side rear covers" aria-hidden="true"></div></div></li>
+<li class="live icon" aria-hidden="true"><div class="card"><div class="side"><i class="tint"></i></div><div class="side rear one"></div></div></li>
+<li class="live "><div class="card"><div class="side"><h2>podcasts</h2><p>New episodes from the shows you follow.</p></div><div class="side rear shows" aria-hidden="true"></div></div></li>
+<li class="live "><div class="card"><div class="side"><h2>radio</h2><p>Stations from around the world, built in.</p></div><div class="side rear bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></li>
+<li><h2>offline</h2><p>Download music and episodes to keep on your iPhone.</p></li>
+<li class="wide"><h2>widgets</h2><p>Live tiles for your iPhone’s home screen.</p></li>
+<li class="wide"><h2>sound</h2><p>FLAC and other lossless files, gapless playback, crossfade and an equalizer.</p></li>
+<li class="wide"><h2>private</h2><p>No Revolv account, no ads and no tracking. <a href="privacy/">Read the privacy policy</a></p></li>
 </ul>
-<section class="gallery" aria-label="Screenshots" tabindex="0">
-<figure><figcaption>album wall</figcaption><div class="phone"><img src="shots/wall.webp" width="640" height="1391" alt="A wall of album covers filling the screen" loading="lazy"></div></figure>
-<figure><figcaption>artists</figcaption><div class="phone"><img src="shots/artist.webp" width="640" height="1391" alt="An artist page with a dimmed picture behind the newest album and songs" loading="lazy"></div></figure>
-<figure><figcaption>booklets</figcaption><div class="phone"><img src="shots/booklet.webp" width="640" height="1391" alt="An album booklet open on an illustrated page" loading="lazy"></div></figure>
-<figure><figcaption>albums</figcaption><div class="phone"><img src="shots/album.webp" width="640" height="1391" alt="An album page with a large cover and its songs" loading="lazy"></div></figure>
-<figure><figcaption>queue</figcaption><div class="phone"><img src="shots/queue.webp" width="640" height="1391" alt="The queue, sliding in from the right in the accent color" loading="lazy"></div></figure>
-<figure><figcaption>collection</figcaption><div class="phone"><img src="shots/albums.webp" width="640" height="1391" alt="The collection listed by album, with letter tiles" loading="lazy"></div></figure>
-<figure><figcaption>podcasts</figcaption><div class="phone"><img src="shots/podcasts.webp" width="640" height="1391" alt="The podcast feed with the newest episodes" loading="lazy"></div></figure>
-<figure><figcaption>your color</figcaption><div class="phone"><img src="shots/color.webp" width="640" height="1391" alt="The color picker with twenty accent colors" loading="lazy"></div></figure>
+<section class="show stage flip radio-host">
+<div class="words"><h2>dj mode <small class="labs">labs</small></h2><p>It keeps your music going, and your host talks between songs with facts about what’s playing. Hosts change with the time of day, and their voices are made on your iPhone.</p><div class="onair"><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><q aria-live="polite">Marlowe Quay recorded this next one in a lighthouse.</q></div></div>
+<div class="rig">
+<div class="host morning"><button type="button" data-host="morning" data-line="Good morning. That was slow current, by Marlowe Quay." aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M14 34a10 10 0 0 1 20 0M24 10v6M8 18l4 4M40 18l-4 4M12 41h24"/></svg><span>the morning host<small>until noon</small></span></button></div>
+<div class="host day"><button type="button" data-host="day" data-line="Marlowe Quay recorded this next one in a lighthouse." aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><span>the daytime host<small>until 9 PM</small></span></button></div>
+<div class="host late"><button type="button" data-host="late" data-line="Still up? Me too. Here’s lanterns." aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 29A16 16 0 1 1 20 9a13 13 0 0 0 18 20z"/></svg><span>the night owl<small>after 9 PM</small></span></button></div>
+</div>
+</section>
+<section class="show stage">
+<div class="words"><h2>your covers</h2><p>The album wall fills the screen with your covers. Open an album and the art stays big.</p></div>
+<div class="rig">
+<div class="phone back"><div class="face"><img src="shots/album.webp" width="640" height="1391" alt="An album page with a large cover and its songs" loading="lazy"><i class="tint" style="--m:url(shots/album-tint.webp)"></i></div></div>
+<div class="phone front"><div class="face"><div class="scr wallrows" aria-hidden="true"><i></i></div><img src="shots/wall-over.webp" width="640" height="1391" alt="A wall of album covers filling the screen" loading="lazy"><i class="tint" style="--m:url(shots/wall-tint.webp)"></i></div></div>
+</div>
+</section>
+<section class="show stage flip">
+<div class="words"><h2>artists and booklets</h2><p>Artist pages have their picture, newest album and songs. Booklets open page by page.</p></div>
+<div class="rig">
+<div class="phone back"><div class="face"><img src="shots/artist.webp" width="640" height="1391" alt="An artist page with a dimmed picture behind the newest album and songs" loading="lazy"><i class="tint" style="--m:url(shots/artist-tint.webp)"></i></div></div>
+<div class="phone front"><div class="face"><img src="shots/booklet.webp" width="640" height="1391" alt="An album booklet open on an illustrated page" loading="lazy"><i class="tint" style="--m:url(shots/booklet-tint.webp)"></i><div class="scr book" aria-hidden="true"><div class="track"><i class="leaf" style="left:calc(var(--u)*0);background-position:0% 0"></i><i class="leaf" style="left:calc(var(--u)*589);background-position:20% 0"></i><i class="leaf" style="left:calc(var(--u)*1178);background-position:40% 0"></i><i class="leaf" style="left:calc(var(--u)*1767);background-position:60% 0"></i><i class="leaf" style="left:calc(var(--u)*2356);background-position:80% 0"></i><i class="leaf" style="left:calc(var(--u)*2945);background-position:100% 0"></i><i class="disc"></i></div><b class="kind">booklet</b><b class="count">2 / 7</b><p class="tabs"><span class="on">booklet</span><span>back</span><span>disc</span></p></div></div></div>
+</div>
+</section>
+<section class="show stage">
+<div class="words"><h2>your collection,<br>up next</h2><p>Browse by album, artist or genre. The queue shows what’s next and what you just played.</p></div>
+<div class="rig">
+<div class="phone back"><div class="face"><img src="shots/albums.webp" width="640" height="1391" alt="The collection listed by album, with letter tiles" loading="lazy"><i class="tint" style="--m:url(shots/albums-tint.webp)"></i></div></div>
+<div class="phone front"><div class="face"><img src="shots/queue.webp" width="640" height="1391" alt="The queue, sliding in from the right in the accent color" loading="lazy"><i class="tint" style="--m:url(shots/queue-tint.webp)"></i></div></div>
+</div>
+</section>
+<section class="show stage flip picker">
+<div class="words"><h2>your <span>color</span></h2><p>Pick one on the phone and the whole app follows.</p></div>
+<div class="rig">
+<div class="phone back"><div class="face"><img src="shots/podcasts.webp" width="640" height="1391" alt="The podcast feed with the newest episodes" loading="lazy"><i class="tint" style="--m:url(shots/podcasts-tint.webp)"></i></div></div>
+<div class="phone front"><div class="face"><img src="shots/color.webp" width="640" height="1391" alt="The color picker with twenty accent colors" loading="lazy"><i class="tint" style="--m:url(shots/color-tint.webp)"></i><b class="pick" aria-hidden="true"></b><div class="swatches" role="group" aria-label="Accent color" hidden><button type="button" data-color="#A4C400" aria-label="lime" aria-pressed="false"></button><button type="button" data-color="#60A917" aria-label="green" aria-pressed="false"></button><button type="button" data-color="#008A00" aria-label="emerald" aria-pressed="false"></button><button type="button" data-color="#00ABA9" aria-label="teal" aria-pressed="false"></button><button type="button" data-color="#1BA1E2" aria-label="cyan" aria-pressed="true"></button><button type="button" data-color="#1F74FF" aria-label="cobalt" aria-pressed="false"></button><button type="button" data-color="#9147FF" aria-label="indigo" aria-pressed="false"></button><button type="button" data-color="#AA00FF" aria-label="violet" aria-pressed="false"></button><button type="button" data-color="#F472D0" aria-label="pink" aria-pressed="false"></button><button type="button" data-color="#D80073" aria-label="magenta" aria-pressed="false"></button><button type="button" data-color="#A20025" aria-label="crimson" aria-pressed="false"></button><button type="button" data-color="#E51400" aria-label="red" aria-pressed="false"></button><button type="button" data-color="#FA6800" aria-label="orange" aria-pressed="false"></button><button type="button" data-color="#F0A30A" aria-label="amber" aria-pressed="false"></button><button type="button" data-color="#E3C800" aria-label="yellow" aria-pressed="false"></button><button type="button" data-color="#825A2C" aria-label="brown" aria-pressed="false"></button><button type="button" data-color="#6D8764" aria-label="olive" aria-pressed="false"></button><button type="button" data-color="#647687" aria-label="steel" aria-pressed="false"></button><button type="button" data-color="#76608A" aria-label="mauve" aria-pressed="false"></button><button type="button" data-color="#87794E" aria-label="taupe" aria-pressed="false"></button></div></div></div>
+</div>
+</section>
+<section class="show stage drive">
+<div class="words"><h2>in the car,<br>on your wrist</h2><p>CarPlay puts your music, podcasts and radio on the car’s screen. Tap this one to look around. The Apple Watch app controls what’s playing on your iPhone.</p></div>
+<div class="rig">
+<div class="car"><div class="face"><div class="views"><div class="view" data-view="start"><img src="shots/car-start.webp" width="1280" height="720" alt="The CarPlay start screen with large tiles: shuffle all, start my mix, favorites, recently added, an album, the last podcast and downloads" loading="lazy"><i class="tint" style="--m:url(shots/car-start-tint.webp)"></i></div><div class="view" data-view="collection" hidden><img src="shots/car-collection.webp" width="1280" height="720" alt="The CarPlay collection tab" loading="lazy"><i class="tint" style="--m:url(shots/car-collection-tint.webp)"></i></div><div class="view" data-view="albums" hidden><img src="shots/car-albums.webp" width="1280" height="720" alt="The albums list on the car’s screen" loading="lazy"></div><div class="view" data-view="podcasts" hidden><img src="shots/car-podcasts.webp" width="1280" height="720" alt="The CarPlay podcasts tab with the newest episodes" loading="lazy"><i class="tint" style="--m:url(shots/car-podcasts-tint.webp)"></i></div><div class="view" data-view="radio" hidden><img src="shots/car-radio.webp" width="1280" height="720" alt="The CarPlay radio tab" loading="lazy"><i class="tint" style="--m:url(shots/car-radio-tint.webp)"></i></div><div class="view" data-view="now" hidden><img src="shots/car-now.webp" width="1280" height="720" alt="Now playing on the car’s screen" loading="lazy"></div><button type="button" data-go="start" data-on="tabs" aria-label="start" style="left:12.50%;top:0.56%;width:11.56%;height:16.94%"></button><button type="button" data-go="collection" data-on="tabs" aria-label="collection" style="left:24.06%;top:0.56%;width:18.59%;height:16.94%"></button><button type="button" data-go="podcasts" data-on="tabs" aria-label="podcasts" style="left:42.66%;top:0.56%;width:17.50%;height:16.94%"></button><button type="button" data-go="radio" data-on="tabs" aria-label="radio" style="left:60.16%;top:0.56%;width:12.50%;height:16.94%"></button><button type="button" data-go="now" data-on="tabs" aria-label="now playing" style="left:77.81%;top:0.56%;width:21.56%;height:16.94%"></button><button type="button" data-go="now" data-on="start" aria-label="shuffle all" style="left:15.16%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="start my mix" style="left:36.33%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="favorites" style="left:57.58%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="recently added" style="left:78.75%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="random album" style="left:15.16%;top:60.42%;width:19.53%;height:32.64%"></button><button type="button" data-go="albums" data-on="collection" aria-label="albums" style="left:14.38%;top:65.00%;width:75.31%;height:23.06%" hidden></button><button type="button" data-go="back" data-on="now" aria-label="back" style="left:12.19%;top:1.11%;width:9.06%;height:16.11%" hidden></button><button type="button" data-go="collection" data-on="albums" aria-label="back to collection" style="left:12.19%;top:1.11%;width:9.06%;height:16.11%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="now playing" style="left:77.81%;top:0.56%;width:21.56%;height:16.94%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="afterglow avenue" style="left:14.38%;top:18.33%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="breakwater" style="left:14.38%;top:41.67%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="citrus theory" style="left:14.38%;top:65.00%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="evergreen machine" style="left:14.38%;top:88.33%;width:75.31%;height:11.67%" hidden></button></div></div></div>
+<div class="watch one"><div class="face"><img src="shots/watch-music.webp" width="594" height="726" alt="The watch app’s now playing screen with a cover, a heart and playback buttons" loading="lazy"><i class="tint" style="--m:url(shots/watch-music-tint.webp)"></i></div></div>
+<div class="watch two"><div class="face"><img src="shots/watch-menu.webp" width="594" height="726" alt="The watch app’s menu with two tiles: shuffle all and start my mix" loading="lazy"><i class="tint" style="--m:url(shots/watch-menu-tint.webp)"></i></div></div>
+</div>
 </section>
 <p class="quiet small">The artists, albums and shows in these pictures are made up.</p>
 <h2 class="heading">get in touch</h2>
@@ -48,6 +85,7 @@
 <li class="wide"><a href="mailto:support@revolvmusic.app"><span>email</span>support@revolvmusic.app</a></li>
 </ul>
 </main>
-<footer><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a></footer>
+<footer><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a><p>An indie project, built with help from AI.</p></footer>
+<script src="depth.js"></script>
 </body>
 </html>
