@@ -191,6 +191,39 @@
     setTimeout(() => t.classList.remove('turned'), 3600)
   }, 2600)
 
+  // The video: a short silent loop on its tile while it's on screen, the whole thing with sound when tapped.
+  // Without this file the tile is a plain link to the video.
+  const film = document.querySelector('.film a'), loop = film.querySelector('video')
+  const screen = document.querySelector('.screen'), full = screen.querySelector('video')
+  // Phones get the vertical cut. The player goes by how the screen is held when it opens.
+  const narrow = matchMedia('(max-width: 520px)'), upright = matchMedia('(orientation: portrait)')
+  const use = (video, src) => { if (video.getAttribute('src') !== src) video.src = src }
+  let near = false
+  const roll = () => {
+    if (!near || still.matches || document.hidden || screen.open || navigator.connection?.saveData) return loop.pause()
+    use(loop, narrow.matches ? 'video/loop-tall.mp4' : 'video/loop.mp4')
+    loop.play().catch(() => {})
+  }
+  new IntersectionObserver(l => { near = l[l.length - 1].isIntersecting; roll() }, { threshold: .25 }).observe(loop)
+  document.addEventListener('visibilitychange', roll)
+  still.addEventListener('change', roll)
+  narrow.addEventListener('change', roll)
+  film.addEventListener('click', e => {
+    if (!screen.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    const tall = upright.matches
+    full.classList.toggle('tall', tall)
+    full.poster = tall ? 'video/poster-tall.webp' : 'video/poster.webp'
+    use(full, tall ? 'video/revolv-tall.mp4' : 'video/revolv.mp4')
+    screen.showModal()
+    full.focus()
+    full.play().catch(() => {})
+    roll()
+  })
+  screen.querySelector('button').addEventListener('click', () => screen.close())
+  screen.addEventListener('click', e => { if (e.target === screen) screen.close() })
+  screen.addEventListener('close', () => { full.pause(); roll() })
+
   // Turnstile: words and tiles swing in from their left edge as they arrive.
   if (!still.matches) {
     const arrive = new IntersectionObserver(l => {

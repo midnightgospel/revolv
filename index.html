@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
@@ -25,6 +25,7 @@
 </div>
 </section>
 <ul class="tiles">
+<li class="film"><a href="video/revolv.mp4"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="label"><span><strong>see it move</strong>A 42 second video, with sound.</span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M19 15l15 9-15 9z"/></svg></span></a></li>
 <li class="live wide accent"><div class="card"><div class="side"><h2>your collection</h2><p>Play the files on your iPhone, or stream from your own Jellyfin, Navidrome, Subsonic or Emby server.</p></div><div class="side rear covers" aria-hidden="true"></div></div></li>
 <li class="live icon" aria-hidden="true"><div class="card"><div class="side"><i class="tint"></i></div><div class="side rear one"></div></div></li>
 <li class="live "><div class="card"><div class="side"><h2>podcasts</h2><p>New episodes from the shows you follow.</p></div><div class="side rear shows" aria-hidden="true"></div></div></li>
@@ -50,10 +51,10 @@
 </div>
 </section>
 <section class="show stage flip">
-<div class="words"><h2>artists and booklets</h2><p>Artist pages have their picture, newest album and songs. Booklets open page by page.</p></div>
+<div class="words"><h2>artists and booklets</h2><p>Artist pages have a big picture and a bio to read while you listen, next to their albums and songs. Booklets open page by page.</p></div>
 <div class="rig">
-<div class="phone back"><div class="face"><img src="shots/artist.webp" width="640" height="1391" alt="An artist page with a dimmed picture behind the newest album and songs" loading="lazy"><i class="tint" style="--m:url(shots/artist-tint.webp)"></i></div></div>
-<div class="phone front"><div class="face"><img src="shots/booklet.webp" width="640" height="1391" alt="An album booklet open on an illustrated page" loading="lazy"><i class="tint" style="--m:url(shots/booklet-tint.webp)"></i><div class="scr book" aria-hidden="true"><div class="track"><i class="leaf" style="left:calc(var(--u)*0);background-position:0% 0"></i><i class="leaf" style="left:calc(var(--u)*589);background-position:20% 0"></i><i class="leaf" style="left:calc(var(--u)*1178);background-position:40% 0"></i><i class="leaf" style="left:calc(var(--u)*1767);background-position:60% 0"></i><i class="leaf" style="left:calc(var(--u)*2356);background-position:80% 0"></i><i class="leaf" style="left:calc(var(--u)*2945);background-position:100% 0"></i><i class="disc"></i></div><b class="kind">booklet</b><b class="count">2 / 7</b><p class="tabs"><span class="on">booklet</span><span>back</span><span>disc</span></p></div></div></div>
+<div class="phone back"><div class="face"><img src="shots/booklet.webp" width="640" height="1391" alt="An album booklet open on an illustrated page" loading="lazy"><i class="tint" style="--m:url(shots/booklet-tint.webp)"></i><div class="scr book" aria-hidden="true"><div class="track"><i class="leaf" style="left:calc(var(--u)*0);background-position:0% 0"></i><i class="leaf" style="left:calc(var(--u)*589);background-position:20% 0"></i><i class="leaf" style="left:calc(var(--u)*1178);background-position:40% 0"></i><i class="leaf" style="left:calc(var(--u)*1767);background-position:60% 0"></i><i class="leaf" style="left:calc(var(--u)*2356);background-position:80% 0"></i><i class="leaf" style="left:calc(var(--u)*2945);background-position:100% 0"></i><i class="disc"></i></div><b class="kind">booklet</b><b class="count">2 / 7</b><p class="tabs"><span class="on">booklet</span><span>back</span><span>disc</span></p></div></div></div>
+<div class="phone front"><div class="face"><img src="shots/artist.webp" width="640" height="1391" alt="An artist page with a dimmed picture behind the newest album, songs and a bio" loading="lazy"><i class="tint" style="--m:url(shots/artist-tint.webp)"></i><div class="scr bio" aria-hidden="true"><i></i></div></div></div>
 </div>
 </section>
 <section class="show stage">
@@ -86,6 +87,7 @@
 </ul>
 </main>
 <footer><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a><p>An indie project, built with help from AI.</p></footer>
-<script src="depth.js"></script>
+<dialog class="screen" aria-label="The Revolv video"><button type="button" aria-label="close"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M16 16l16 16M32 16L16 32"/></svg></button><video controls playsinline preload="none"></video></dialog>
+<script src="depth.js?v=3"></script>
 </body>
 </html>
