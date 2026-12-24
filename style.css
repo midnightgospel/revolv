@@ -74,7 +74,7 @@ transform:rotateX(calc(14deg + var(--p)*14deg - var(--y)*4deg)) rotateY(calc(-30
 .rig:not(.swapped) .back,.swapped .front{cursor:pointer}
 .phone::before{content:"";position:absolute;inset:20px;border-radius:40px;transform:translateZ(-60px);box-shadow:0 0 60px 34px rgba(0,0,0,.75)}
 .rig{pointer-events:none;user-select:none;-webkit-user-select:none}
-.phone,.car,.watch{pointer-events:auto;touch-action:pan-y;cursor:grab}
+.phone,.car,.watch,.pad{pointer-events:auto;touch-action:pan-y;cursor:grab}
 .held>*{cursor:grabbing}
 .host button{pointer-events:auto}
 .rig img{pointer-events:none}
@@ -207,6 +207,13 @@ transform:rotateX(calc(14deg + var(--p)*14deg - var(--y)*4deg)) rotateY(calc(-30
 .watch::before{bottom:calc(100% - 5px);background:linear-gradient(transparent,#2b2c2f)}
 .watch::after{top:calc(100% - 5px);background:linear-gradient(#2b2c2f,transparent)}
 .drive .rig{transform:rotateX(calc(12deg + var(--p)*12deg - var(--y)*4deg)) rotateY(calc(-20deg - var(--p)*10deg + var(--x)*7deg + var(--d)*1deg)) rotateZ(calc(4deg + var(--p)*2deg))}
+/* The iPad, lying sideways */
+.pad{--pw:calc(var(--w)*2.05);position:absolute;left:50%;top:50%;width:var(--pw);height:calc((var(--pw) - 28px)*.6894 + 28px);margin:calc(var(--pw)*-.35) 0 0 calc(var(--pw)*-.5);transform-style:preserve-3d;transform:translate3d(0,calc(var(--p)*-24px),0)}
+.pad .face{padding:14px;border-radius:calc(var(--pw)*.045)}
+.pad .face::after{display:none}
+.pad .face img,.pad .face .tint{border-radius:calc(var(--pw)*.045 - 12px)}
+.pad .face .tint{inset:14px}
+.slab .rig{height:calc(var(--w)*1.9);transform:rotateX(calc(12deg + var(--p)*12deg - var(--y)*4deg)) rotateY(calc(20deg + var(--p)*10deg + var(--x)*7deg + var(--d)*1deg)) rotateZ(calc(-4deg - var(--p)*2deg))}
 footer p{margin:12px 0 0}
 @media(prefers-reduced-motion:no-preference){.wallrows i{animation:drift 44s linear infinite paused}.go .wallrows i{animation-play-state:running}}
 @keyframes drift{to{transform:translateY(-33.3333%)}}

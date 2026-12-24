@@ -3,7 +3,7 @@
 (() => {
   const STEPS = 6
   const build = phone => {
-    const THICK = phone.matches('.car, .watch') ? 14 : 20
+    const THICK = phone.matches('.car, .watch, .pad') ? 14 : 20
     const w = phone.offsetWidth, h = phone.offsetHeight
     if (!w || phone.dataset.size === w + 'x' + h) return
     phone.dataset.size = w + 'x' + h
@@ -31,7 +31,7 @@
       }
     phone.append(parts)
   }
-  const phones = [...document.querySelectorAll('.phone, .host, .car, .watch')]
+  const phones = [...document.querySelectorAll('.phone, .host, .car, .watch, .pad')]
   phones.forEach(build)
   const sizes = new ResizeObserver(list => list.forEach(e => build(e.target)))
   phones.forEach(p => sizes.observe(p))
