@@ -13,6 +13,10 @@ h1,h2{font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .wordmark span,.home span{color:var(--accent)}
 .lead{font-size:clamp(24px,4vw,34px);font-weight:300;line-height:1.3;max-width:22em;margin:0 0 16px}
 .quiet{color:var(--quiet)}
+.join{display:inline-block;margin-top:12px;padding:12px 28px 14px;background:var(--accent);color:var(--on);font-size:24px;line-height:1.2;text-decoration:none;transition:transform .18s ease-out}
+.join:hover{background:color-mix(in srgb,var(--accent),#fff 18%)}
+.join:active{transform:scale(.97)}
+.tiles .full{grid-column:1/-1}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:56px 0;padding:0;list-style:none}
 .tiles li{background:#1f1f1f;padding:16px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .tiles .wide{grid-column:span 2}
