@@ -24,8 +24,8 @@ h1,h2{font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .tiles .film{grid-area:span 2/span 2;padding:0;box-shadow:0 0 0 1px #1f1f1f}
 .film a{flex:1;display:flex;flex-direction:column;color:var(--text);text-decoration:none}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000 url(video/poster.webp) center/cover;object-fit:cover;pointer-events:none}
-.film .label{flex:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px;line-height:1.4}
-.film strong{display:block;font-size:30px;font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.film .label{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;line-height:1.4}
+.film strong{display:block;font-size:30px;font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:0}
 .film svg,.screen svg{flex:none;width:48px;fill:none;stroke:currentColor;stroke-width:2;display:block}
 .film svg path{fill:currentColor;stroke:none}
 .screen{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:#000;color:var(--text)}
