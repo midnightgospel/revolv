@@ -214,7 +214,7 @@
     const tall = upright.matches
     full.classList.toggle('tall', tall)
     full.poster = tall ? 'video/poster-tall.webp' : 'video/poster.webp'
-    use(full, tall ? 'video/revolv-tall.mp4' : 'video/revolv.mp4')
+    use(full, tall ? 'video/revolv-tall.mp4?v=2' : 'video/revolv.mp4?v=2')
     screen.showModal()
     full.focus()
     full.play().catch(() => {})
