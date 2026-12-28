@@ -185,7 +185,7 @@
   new IntersectionObserver(l => { shown = l[0].isIntersecting }).observe(document.querySelector('.tiles'))
   setInterval(() => {
     if (!shown || document.hidden || still.matches) return
-    const t = live[[1, 3, 0, 2][next++ % 4]]
+    const t = live[[0, 3, 1, 5, 2, 4][next++ % live.length]]
     if (t.matches(':hover') || t.classList.contains('turned')) return
     t.classList.add('turned')
     setTimeout(() => t.classList.remove('turned'), 3600)
