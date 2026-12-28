@@ -8,7 +8,7 @@ main,footer{max-width:960px;margin:0 auto;padding:0 24px}
 main{padding-top:clamp(32px,8vw,88px)}
 a{color:var(--link)}
 a:focus-visible{outline:2px solid var(--text);outline-offset:4px}
-h1,h2{font-weight:300;line-height:1.1;letter-spacing:-.02em}
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .wordmark{font-size:clamp(76px,19vw,176px);margin:0 0 .12em -.05em;line-height:.95}
 .wordmark span,.home span{color:var(--accent)}
 .lead{font-size:clamp(24px,4vw,34px);font-weight:300;line-height:1.3;max-width:22em;margin:0 0 16px}
@@ -24,7 +24,7 @@ h1,h2{font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .icon .side{background:#08090a url(shots/icon.webp) center/min(100%,200px) no-repeat}
 .icon .tint{position:absolute;inset:0;background:var(--accent);-webkit-mask:url(shots/icon-tint.webp) center/min(100%,200px) no-repeat;mask:url(shots/icon-tint.webp) center/min(100%,200px) no-repeat}
 .tiles p{margin:0;line-height:1.4}
-.tiles h2{margin:0;font-size:30px}
+.tiles h2,.tiles h3{margin:0;font-size:30px}
 .tiles .film{grid-area:span 2/span 2;padding:0;box-shadow:0 0 0 1px #1f1f1f}
 .film a{flex:1;display:flex;flex-direction:column;color:var(--text);text-decoration:none}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000 url(video/poster.webp) center/cover;object-fit:cover;pointer-events:none}
@@ -222,3 +222,28 @@ footer p{margin:12px 0 0}
 @media(prefers-reduced-motion:no-preference){.wallrows i{animation:drift 44s linear infinite paused}.go .wallrows i{animation-play-state:running}}
 @keyframes drift{to{transform:translateY(-33.3333%)}}
 @media(prefers-reduced-motion:reduce){.rig,.host,.song i,.track,.disc,.tabs span{transition:none}.view{animation:none}}
+
+/* The live tiles colors, dark enough for white text. The cyan tile follows the accent color. */
+.orange{--tile:#c94a00}.magenta{--tile:#d80073}.violet{--tile:#6a00ff}.green{--tile:#008a00}.teal{--tile:#007f7c}.cobalt{--tile:#0050ef}
+.tiles :is(.orange,.magenta,.violet,.green,.teal,.cobalt),.tiles :is(.orange,.violet) .side:not(.rear){background:var(--tile);color:#fff}
+.tiles .miss{grid-area:span 2/span 2;justify-content:flex-end;padding:20px 24px 28px}
+.tiles .miss h2{font-size:clamp(60px,8.6vw,104px);line-height:1}
+.tiles .phone-tile{grid-row:span 2}
+.tiles .phone-tile .side{background:#d80073 url(shots/tile-home.webp) top/100% auto no-repeat}
+.tiles .phone-tile .rear{background:#6a00ff url(shots/tile-playing.webp) top/100% auto no-repeat}
+.tiles .cover-tile .side{background:url(shots/tile-heliograph.webp) center/cover}
+.tiles .cover-tile .rear{background-image:url(shots/tile-bloom.webp)}
+.tiles .green:has(>a){padding:0}
+.green>a{flex:1;display:flex;align-items:flex-end;padding:16px;color:inherit;text-decoration:none}
+.green strong{font-size:26px;font-weight:300;line-height:1.2;letter-spacing:-.01em}
+.go-on{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin:24px 0 0}
+.go-on .join{margin:0}
+.new{padding:8px 0;font-size:20px}
+.updates{position:relative;z-index:1;scroll-margin-top:8px}
+.updates .heading{margin-bottom:8px}
+.updates .quiet{margin:0;font-size:20px}
+.updates .tiles{margin:24px 0}
+.updates .tiles li{min-height:180px}
+.soon{margin:40px 0 0;font-size:30px}
+@media(max-width:760px){.tiles .miss{grid-row:auto;min-height:calc(50vw + 24px)}.tiles .miss h2{font-size:min(17vw,104px)}}
+@media(max-width:400px){.green strong{font-size:22px}}

@@ -1,4 +1,4 @@
-// Snow and lights through December 31, 2026, confetti and sparklers January 1 to 3, 2027, by the visitor's own clock.
+// Snow and lights through December 31, 2026, fireworks, confetti and sparklers January 1 to 3, 2027, by the visitor's own clock.
 // After that this file does nothing. To see another day, add ?day=2027-01-01 to the address.
 (() => {
   const asked = /^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('day') || '')
@@ -21,13 +21,14 @@
 @media(max-width:760px){.lights ~ main .hero{padding-top:20px}}
 .strand{position:relative;height:0}
 .spark{position:absolute;pointer-events:none}
-.greeting .spark{left:100%;bottom:-14px;width:210px;height:190px}
-.strand .spark{left:-24px;bottom:0;width:calc(100% + 48px);height:170px}
-@media(max-width:760px){.greeting .spark{width:150px;height:120px}.hero:has(.spark){padding-top:44px}}
+.wordmark .dot{position:relative}
+.dot .spark{left:50%;top:calc(50% + .345em);width:1.3em;height:1.3em;margin:-.65em 0 0 -.65em}
+.updates .spark{right:0;bottom:100%;width:300px;height:190px}
+.updates .tiles{position:relative}
+@media(max-width:760px){.updates .spark{width:140px;height:112px}.updates .quiet{max-width:calc(100% - 130px)}}
+.sky.calm{position:absolute}
 .strand .lights{top:-6px}
 .strand + .tiles{margin-top:84px}
-.strand.lit{top:110px}
-.strand.lit + .tiles{margin-top:110px}
 .words .greeting{position:relative;width:fit-content}
 @media(prefers-reduced-motion:reduce){.lights g{animation:none}}`
   document.head.append(style)
@@ -37,11 +38,7 @@
   greeting.textContent = party ? 'happy 2027' : from(2026, 12, 26) ? 'happy holidays' : 'merry christmas'
   document.querySelector('.hero .words').prepend(greeting)
 
-  const strand = document.createElement('div')
-  strand.className = party ? 'strand lit' : 'strand'
-  document.querySelector('.tiles').before(strand)
-
-  // Sparklers: a pair beside the greeting and a row standing on the tiles. Each tip throws short gold sparks.
+  // Sparklers: the dot in the name is one, and three more stand on the updates tiles. Each tip throws short gold sparks.
   if (party) {
     const light = (home, sticks) => {
       const sheet = document.createElement('canvas'), ink = sheet.getContext('2d')
@@ -54,19 +51,21 @@
         sheet.width = w * sharp
         sheet.height = h * sharp
         ink.setTransform(sharp, 0, 0, sharp, 0, 0)
-        set = sticks(w, h).map(([x, lean, tall]) => ({ x, y: h, tx: x + Math.sin(lean) * tall, ty: h - Math.cos(lean) * tall, reach: h * .32, sparks: [] }))
+        set = sticks(w, h).map(([x, lean, tall]) => ({ x, y: h, tall, tx: x + Math.sin(lean) * tall, ty: tall ? h - Math.cos(lean) * tall : h / 2, reach: tall ? h * .32 : h * .46, sparks: [] }))
       }
       const draw = step => {
         ink.clearRect(0, 0, sheet.clientWidth, sheet.clientHeight)
         ink.lineCap = 'round'
         for (const s of set) {
-          ink.globalCompositeOperation = 'source-over'
-          ink.lineWidth = 2
-          ink.strokeStyle = '#6a6a6a'
-          ink.beginPath()
-          ink.moveTo(s.x, s.y)
-          ink.lineTo(s.tx, s.ty)
-          ink.stroke()
+          if (s.tall) {
+            ink.globalCompositeOperation = 'source-over'
+            ink.lineWidth = 2
+            ink.strokeStyle = '#6a6a6a'
+            ink.beginPath()
+            ink.moveTo(s.x, s.y)
+            ink.lineTo(s.tx, s.ty)
+            ink.stroke()
+          }
           ink.globalCompositeOperation = 'lighter'
           const glow = ink.createRadialGradient(s.tx, s.ty, 0, s.tx, s.ty, s.reach * .8)
           glow.addColorStop(0, 'rgba(255,236,190,.95)')
@@ -105,14 +104,16 @@
       }
       requestAnimationFrame(burn)
     }
-    light(greeting, (w, h) => [[w * .42, -.3, h * .5], [w * .42, .42, h * .64]])
-    light(strand, (w, h) => {
-      const n = Math.max(3, Math.min(6, Math.round(w / 200)))
-      return Array.from({ length: n }, (_, i) => [24 + (i + .5) * (w - 48) / n, [-.16, .1, .2, -.08][i % 4], h * [.5, .64, .56][i % 3]])
-    })
+    const dot = document.querySelector('.wordmark span')
+    dot.classList.add('dot')
+    light(dot, (w, h) => [[w / 2, 0, 0]])
+    light(document.querySelector('.updates .tiles'), (w, h) => [[w * .5, -.62, h * .52], [w * .5, 0, h * .66], [w * .5, .62, h * .52]])
   }
 
   if (!party) {
+    const strand = document.createElement('div')
+    strand.className = 'strand'
+    document.querySelector('.tiles').before(strand)
     const rows = [document.body, strand].map(home => {
       const row = document.createElement('div')
       row.className = 'lights'
@@ -139,7 +140,7 @@
     addEventListener('resize', hang)
   }
 
-  if (still) return
+  if (still && !party) return
   const sky = document.createElement('canvas'), pen = sky.getContext('2d')
   sky.className = 'sky'
   sky.setAttribute('aria-hidden', 'true')
@@ -154,7 +155,66 @@
     pen.setTransform(sharp, 0, 0, sharp, 0, 0)
   }
   fit()
-  addEventListener('resize', fit)
+  if (!still) addEventListener('resize', fit)
+
+  // Fireworks go up around the phones at the top of the page, one at a time and never behind the words.
+  // They scroll with the page, so y is counted from its top.
+  const rig = document.querySelector('.hero .rig'), shells = [], gold = '#FFC14D'
+  let next = 600, spot = 0
+  const shell = age => {
+    const box = rig.getBoundingClientRect(), small = wide < 760, spots = small ? [[.06, .2], [.95, .12], [.97, .62], [.04, .72]] : [[.98, .1], [.12, .1], [1.06, .5], [.55, .02], [.1, .82]]
+    const [x, y] = spots[spot % spots.length], n = small ? 36 : 72, color = [gold, ...colors][spot++ % 6]
+    const far = small ? 62 + Math.random() * 22 : 125 + Math.random() * 55, shake = () => (Math.random() - .5)
+    shells.push({
+      x: box.left + box.width * x + shake() * 24, y: box.top + scrollY + box.height * y + shake() * 24, far, color, age,
+      stars: Array.from({ length: n }, (_, i) => ({ a: (i + shake() * .5) / n * 12.566, far: far * (i < n / 2 ? 1 : .55) * (.92 + Math.random() * .16), late: Math.random() * .25 }))
+    })
+  }
+  const RISE = .7, BLOOM = 1.9
+  const fireworks = step => {
+    pen.globalCompositeOperation = 'lighter'
+    pen.lineCap = 'round'
+    for (const s of shells) {
+      s.age += step
+      const y = s.y - scrollY
+      if (s.age < RISE) {
+        const t = s.age / RISE, up = (1 - t) ** 2 * s.far * 2.2
+        pen.globalAlpha = .8 * t
+        pen.strokeStyle = gold
+        pen.lineWidth = 2
+        pen.beginPath()
+        pen.moveTo(s.x, y + up + 5 + 26 * (1 - t))
+        pen.lineTo(s.x, y + up)
+        pen.stroke()
+        continue
+      }
+      const t = (s.age - RISE) / BLOOM
+      const place = (k, t) => { const out = k.far * (1 - (1 - t) ** 3); return [s.x + Math.cos(k.a) * out, y + Math.sin(k.a) * out + t * t * s.far * .3] }
+      for (const k of s.stars) {
+        const at = t * (1 + k.late)
+        if (at >= 1) continue
+        pen.globalAlpha = 1 - at * at
+        pen.strokeStyle = at < .12 ? '#fff' : s.color
+        pen.lineWidth = 2.6 - at
+        pen.beginPath()
+        pen.moveTo(...place(k, Math.max(0, at - .2)))
+        pen.lineTo(...place(k, at))
+        pen.stroke()
+      }
+    }
+    pen.globalAlpha = 1
+    pen.globalCompositeOperation = 'source-over'
+    for (let i = shells.length; i--;) if (shells[i].age > RISE + BLOOM) shells.splice(i, 1)
+  }
+  // With reduced motion, two of them hang still beside the phones.
+  if (still) {
+    sky.classList.add('calm')
+    const hold = () => { fit(); shells.length = spot = 0; shell(RISE + .75); shell(RISE + .75); const top = scrollY; shells.forEach(s => { s.y += top }); fireworks(0); shells.length = 0 }
+    hold()
+    let was = innerWidth
+    addEventListener('resize', () => { if (innerWidth !== was) { was = innerWidth; hold() } })
+    return
+  }
 
   // near runs from 0 (far, small, slow) to 1. Confetti starts with a burst, and a few pieces keep falling.
   const count = Math.round(Math.min(150, Math.max(55, wide / 9)))
@@ -170,6 +230,13 @@
     const step = Math.min(time - last, 100) / 1000
     last = time
     pen.clearRect(0, 0, wide, high)
+    if (party) {
+      if ((next -= step * 1000) < 0 && rig.getBoundingClientRect().bottom > high * .2) {
+        shell(0)
+        next = 1000 + Math.random() * 700
+      }
+      fireworks(step)
+    }
     for (const b of bits) {
       if (b.gone) continue
       b.y += step * (party ? 60 + b.near * 80 : 18 + b.near * 42) / high
