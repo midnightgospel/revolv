@@ -247,8 +247,6 @@ footer p{margin:12px 0 0}
 .soon{margin:40px 0 0;font-size:30px}
 @media(max-width:760px){.tiles .miss{grid-row:auto;min-height:calc(50vw + 24px)}.tiles .miss h2{font-size:min(17vw,104px)}}
 @media(max-width:400px){.green strong{font-size:22px}}
-/* Both states of Apple Music are in the page. The html tag's data-apple-music, "soon" or "out", picks one. */
-[data-apple-music=soon] .am-out,[data-apple-music=out] .am-soon{display:none!important}
-[data-apple-music=out] .updates .wide.green{grid-column:1/-1}
 .tagline{font-size:22px;line-height:1.35;margin:0 0 16px}
 .invite{font-size:20px;color:#c8c8c8;max-width:34em;margin:16px 0 0}
+.updates .quiet+.quiet{margin-top:12px}
