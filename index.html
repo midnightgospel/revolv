@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-apple-music="soon">
-<!-- When Apple Music reaches testers, change "soon" to "out" on the line above: every mention on the page follows.
-     share.jpg, the picture for shared links, has "Android and Apple Music coming really soon" drawn into it and needs a new one then.
-     Update the build number in the updates section too. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,15 +11,15 @@
 <meta property="og:url" content="https://revolvmusic.app/">
 <meta property="og:title" content="revolv.">
 <meta property="og:description" content="A free music, podcast and radio player for iPhone and iPad. Made by a music lover, shaped by a community of them.">
-<meta property="og:image" content="https://revolvmusic.app/share.jpg">
+<meta property="og:image" content="https://revolvmusic.app/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Live tiles with Revolv on three phones, album covers and the words: miss this look? so did i">
+<meta property="og:image:alt" content="Live tiles with Revolv on three phones and the words: miss this look? so did i. Works with Apple Music, Android coming really soon">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <main>
@@ -32,7 +29,7 @@
 <h1 class="wordmark">revolv<span>.</span></h1>
 <p class="lead">Your music, podcasts and radio in one player for iPhone and iPad.</p>
 <p class="tagline">Made by a music lover, shaped by a community of them.</p>
-<p class="quiet">Revolv is free and always will be. It’s in testing, not on the App Store yet. <span class="am-soon">Android and Apple Music are coming really soon.</span><span class="am-out">It works with Apple Music, and Android is coming really soon.</span></p>
+<p class="quiet">Revolv is free and always will be. It’s in testing, not on the App Store yet. It works with Apple Music, and Android is coming really soon.</p>
 <p class="go-on"><a class="join" href="https://testflight.apple.com/join/vsAPkGUe">join the beta</a><a class="new" href="#updates">what’s new</a></p>
 </div>
 <div class="rig">
@@ -44,8 +41,8 @@
 <li class="miss accent"><h2>miss<br>this look?<br>so did i</h2></li>
 <li class="live phone-tile"><div class="card"><div class="side" role="img" aria-label="Revolv’s start screen on a phone"></div><div class="side rear" aria-hidden="true"></div></div></li>
 <li class="live cover-tile" aria-hidden="true"><div class="card"><div class="side"></div><div class="side rear"></div></div></li>
-<li class="green"><a href="#updates"><strong><span class="am-soon">Android and Apple Music coming really soon</span><span class="am-out">works with Apple Music, Android coming really soon</span></strong></a></li>
-<li class="live wide orange"><div class="card"><div class="side"><h2>your collection</h2><p>Files on your iPhone or iPad, music synced from your Mac or PC, or streamed from your own Jellyfin, Emby or Navidrome/Subsonic server.</p></div><div class="side rear covers" aria-hidden="true"></div></div></li>
+<li class="green"><a href="#updates"><strong>works with Apple Music<br><br>Android coming really soon</strong></a></li>
+<li class="live wide orange"><div class="card"><div class="side"><h2>your collection</h2><p>Files on your iPhone or iPad, music synced from your Mac or PC, or streamed from your own Jellyfin, Emby or Navidrome/Subsonic server. Works with Apple Music too, if you subscribe.</p></div><div class="side rear covers" aria-hidden="true"></div></div></li>
 <li class="film"><a href="video/revolv.mp4?v=2"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="label"><strong>see it move</strong><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M19 15l15 9-15 9z"/></svg></span></a></li>
 <li class="live violet"><div class="card"><div class="side"><h2>podcasts</h2><p>New episodes from the shows you follow.</p></div><div class="side rear shows" aria-hidden="true"></div></div></li>
 <li class="live icon" aria-hidden="true"><div class="card"><div class="side"><i class="tint"></i></div><div class="side rear one"></div></div></li>
@@ -58,22 +55,21 @@
 </ul>
 <section class="updates" id="updates">
 <h2 class="heading">updates</h2>
-<p class="quiet">New in build 6 of the iPhone and iPad beta, December 2026.</p>
+<p class="quiet">New in build 7 of the iPhone and iPad beta, December 2026.</p>
 <ul class="tiles">
-<li class="full cobalt am-out"><h3>works with Apple Music</h3><p>Play your Apple Music library in Revolv on iPhone and iPad. You’ll need an Apple Music subscription.</p></li>
-<li class="wide magenta"><h3>meet your dj</h3><p>A host now talks between songs when you play a DJ mix. It’s on by default and introduces itself on the first one. You can turn it off in dj settings.</p></li>
-<li><h3>artists, A&nbsp;to&nbsp;Z</h3><p>The songs on an artist’s page are in alphabetical order.</p></li>
-<li><h3>quality</h3><p>With a music server, Wi-Fi, cellular and downloads each get their own setting.</p></li>
+<li class="wide magenta"><h3>works with Apple Music</h3><p>Play your library and the whole catalog in Revolv. You’ll need an Apple Music subscription, and the DJ only works with your own music.</p></li>
+<li class="cobalt"><h3>your CarPlay</h3><p>Choose what shows up in the car, and in what order.</p></li>
+<li><h3>dj volume</h3><p>Make the host softer or louder, with a separate setting for CarPlay.</p></li>
 </ul>
+<p class="quiet"><strong>In build 6:</strong> the DJ host is on by default and introduces itself on the first mix, songs on an artist’s page are in alphabetical order, and Wi-Fi, cellular and downloads each get their own quality setting.</p>
 <h3 class="soon">coming really soon</h3>
 <ul class="tiles">
-<li class="wide green"><h3>Android</h3><p>Revolv is coming to Android phones. I’m testing it now.</p></li>
-<li class="wide cobalt am-soon"><h3>Apple Music</h3><p>Play your Apple Music library in Revolv on iPhone and iPad. You’ll need an Apple Music subscription.</p></li>
+<li class="full green"><h3>Android</h3><p>Revolv is coming to Android phones. I’m testing it now.</p></li>
 </ul>
 <p class="quiet">Hear when new things are ready, and help decide what comes next, <a href="https://discord.gg/zj6SfHBpSa">on the Discord</a>.</p>
 </section>
 <section class="show stage flip radio-host">
-<div class="words"><h2>dj mode <small class="labs">labs</small></h2><p>Start a mix and a host talks between songs, like the radio, but it’s all your music. Hosts change with the time of day, and the voice runs entirely on your device. It’s experimental, and you can change the voice, how often it talks, or turn it off.</p><div class="onair"><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><q aria-live="polite">Marlowe Quay recorded this next one in a lighthouse.</q></div></div>
+<div class="words"><h2>dj mode <small class="labs">labs</small></h2><p>Start a mix and a host talks between songs, like the radio, but it’s all your music. Hosts change with the time of day, and the voice runs entirely on your device. It’s experimental, and you can change the voice, how often it talks, or turn it off. It works with your own music, not with Apple Music.</p><div class="onair"><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><q aria-live="polite">Marlowe Quay recorded this next one in a lighthouse.</q></div></div>
 <div class="rig">
 <div class="host morning"><button type="button" data-host="morning" data-line="Good morning. That was slow current, by Marlowe Quay." aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M14 34a10 10 0 0 1 20 0M24 10v6M8 18l4 4M40 18l-4 4M12 41h24"/></svg><span>the morning host<small>until noon</small></span></button></div>
 <div class="host day"><button type="button" data-host="day" data-line="Marlowe Quay recorded this next one in a lighthouse." aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><span>the daytime host<small>until 9 PM</small></span></button></div>
@@ -111,7 +107,7 @@
 <section class="show stage drive">
 <div class="words"><h2>in the car,<br>on your wrist</h2><p>CarPlay puts your music, podcasts and radio on the car’s screen. Tap this one to look around. The Apple Watch app controls what’s playing on your iPhone.</p></div>
 <div class="rig">
-<div class="car"><div class="face"><div class="views"><div class="view" data-view="start"><img src="shots/car-start.webp" width="1280" height="720" alt="The CarPlay start screen with large tiles: shuffle all, start my mix, favorites, recently added, an album, the last podcast and downloads" loading="lazy"><i class="tint" style="--m:url(shots/car-start-tint.webp)"></i></div><div class="view" data-view="collection" hidden><img src="shots/car-collection.webp" width="1280" height="720" alt="The CarPlay collection tab" loading="lazy"><i class="tint" style="--m:url(shots/car-collection-tint.webp)"></i></div><div class="view" data-view="albums" hidden><img src="shots/car-albums.webp" width="1280" height="720" alt="The albums list on the car’s screen" loading="lazy"></div><div class="view" data-view="podcasts" hidden><img src="shots/car-podcasts.webp" width="1280" height="720" alt="The CarPlay podcasts tab with the newest episodes" loading="lazy"><i class="tint" style="--m:url(shots/car-podcasts-tint.webp)"></i></div><div class="view" data-view="radio" hidden><img src="shots/car-radio.webp" width="1280" height="720" alt="The CarPlay radio tab" loading="lazy"><i class="tint" style="--m:url(shots/car-radio-tint.webp)"></i></div><div class="view" data-view="now" hidden><img src="shots/car-now.webp" width="1280" height="720" alt="Now playing on the car’s screen" loading="lazy"></div><button type="button" data-go="start" data-on="tabs" aria-label="start" style="left:12.50%;top:0.56%;width:11.56%;height:16.94%"></button><button type="button" data-go="collection" data-on="tabs" aria-label="collection" style="left:24.06%;top:0.56%;width:18.59%;height:16.94%"></button><button type="button" data-go="podcasts" data-on="tabs" aria-label="podcasts" style="left:42.66%;top:0.56%;width:17.50%;height:16.94%"></button><button type="button" data-go="radio" data-on="tabs" aria-label="radio" style="left:60.16%;top:0.56%;width:12.50%;height:16.94%"></button><button type="button" data-go="now" data-on="tabs" aria-label="now playing" style="left:77.81%;top:0.56%;width:21.56%;height:16.94%"></button><button type="button" data-go="now" data-on="start" aria-label="shuffle all" style="left:15.16%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="start my mix" style="left:36.33%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="favorites" style="left:57.58%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="recently added" style="left:78.75%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="random album" style="left:15.16%;top:60.42%;width:19.53%;height:32.64%"></button><button type="button" data-go="albums" data-on="collection" aria-label="albums" style="left:14.38%;top:65.00%;width:75.31%;height:23.06%" hidden></button><button type="button" data-go="back" data-on="now" aria-label="back" style="left:12.19%;top:1.11%;width:9.06%;height:16.11%" hidden></button><button type="button" data-go="collection" data-on="albums" aria-label="back to collection" style="left:12.19%;top:1.11%;width:9.06%;height:16.11%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="now playing" style="left:77.81%;top:0.56%;width:21.56%;height:16.94%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="afterglow avenue" style="left:14.38%;top:18.33%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="breakwater" style="left:14.38%;top:41.67%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="citrus theory" style="left:14.38%;top:65.00%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="evergreen machine" style="left:14.38%;top:88.33%;width:75.31%;height:11.67%" hidden></button></div></div></div>
+<div class="car"><div class="face"><div class="views"><div class="view" data-view="start"><img src="shots/car-start.webp?v=2" width="1280" height="720" alt="The CarPlay home tab with large tiles: shuffle all, start my mix, favorites, recently added, an album, the last podcast and downloads" loading="lazy"><i class="tint" style="--m:url(shots/car-start-tint.webp)"></i></div><div class="view" data-view="collection" hidden><img src="shots/car-collection.webp?v=2" width="1280" height="720" alt="The CarPlay music tab" loading="lazy"><i class="tint" style="--m:url(shots/car-collection-tint.webp)"></i></div><div class="view" data-view="albums" hidden><img src="shots/car-albums.webp" width="1280" height="720" alt="The albums list on the car’s screen" loading="lazy"></div><div class="view" data-view="podcasts" hidden><img src="shots/car-podcasts.webp?v=2" width="1280" height="720" alt="The CarPlay podcasts tab with the newest episodes" loading="lazy"><i class="tint" style="--m:url(shots/car-podcasts-tint.webp)"></i></div><div class="view" data-view="radio" hidden><img src="shots/car-radio.webp?v=2" width="1280" height="720" alt="The CarPlay radio tab" loading="lazy"><i class="tint" style="--m:url(shots/car-radio-tint.webp)"></i></div><div class="view" data-view="now" hidden><img src="shots/car-now.webp" width="1280" height="720" alt="Now playing on the car’s screen" loading="lazy"></div><button type="button" data-go="start" data-on="tabs" aria-label="home" style="left:12.34%;top:0.56%;width:13.12%;height:16.94%"></button><button type="button" data-go="collection" data-on="tabs" aria-label="music" style="left:25.47%;top:0.56%;width:12.89%;height:16.94%"></button><button type="button" data-go="podcasts" data-on="tabs" aria-label="podcasts" style="left:38.36%;top:0.56%;width:17.66%;height:16.94%"></button><button type="button" data-go="radio" data-on="tabs" aria-label="radio" style="left:56.02%;top:0.56%;width:12.42%;height:16.94%"></button><button type="button" data-go="now" data-on="tabs" aria-label="now playing" style="left:77.81%;top:0.56%;width:21.56%;height:16.94%"></button><button type="button" data-go="now" data-on="start" aria-label="shuffle all" style="left:15.16%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="start my mix" style="left:36.33%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="favorites" style="left:57.58%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="recently added" style="left:78.75%;top:22.78%;width:19.53%;height:32.64%"></button><button type="button" data-go="now" data-on="start" aria-label="random album" style="left:15.16%;top:60.42%;width:19.53%;height:32.64%"></button><button type="button" data-go="albums" data-on="collection" aria-label="albums" style="left:14.38%;top:65.00%;width:75.31%;height:23.06%" hidden></button><button type="button" data-go="back" data-on="now" aria-label="back" style="left:12.19%;top:1.11%;width:9.06%;height:16.11%" hidden></button><button type="button" data-go="collection" data-on="albums" aria-label="back to music" style="left:12.19%;top:1.11%;width:9.06%;height:16.11%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="now playing" style="left:77.81%;top:0.56%;width:21.56%;height:16.94%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="afterglow avenue" style="left:14.38%;top:18.33%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="breakwater" style="left:14.38%;top:41.67%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="citrus theory" style="left:14.38%;top:65.00%;width:75.31%;height:23.33%" hidden></button><button type="button" data-go="now" data-on="albums" aria-label="evergreen machine" style="left:14.38%;top:88.33%;width:75.31%;height:11.67%" hidden></button></div></div></div>
 <div class="watch one"><div class="face"><img src="shots/watch-music.webp" width="594" height="726" alt="The watch app’s now playing screen with a cover, a heart and playback buttons" loading="lazy"><i class="tint" style="--m:url(shots/watch-music-tint.webp)"></i></div></div>
 <div class="watch two"><div class="face"><img src="shots/watch-menu.webp" width="594" height="726" alt="The watch app’s menu with two tiles: shuffle all and start my mix" loading="lazy"><i class="tint" style="--m:url(shots/watch-menu-tint.webp)"></i></div></div>
 </div>
@@ -131,9 +127,9 @@
 <li class="wide"><a href="mailto:support@revolvmusic.app"><span>email</span>support@revolvmusic.app</a></li>
 </ul>
 </main>
-<footer><a href="#updates">updates</a><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a><p>I designed Revolv, directed it and tested it myself, but most of the code was written with AI.</p></footer>
+<footer><a href="#updates">updates</a><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a><p>I designed Revolv, directed it and tested it myself, but most of the code was written with AI.</p><p>Apple Music is a trademark of Apple Inc. Revolv isn’t affiliated with Apple.</p></footer>
 <dialog class="screen" aria-label="The Revolv video"><button type="button" aria-label="close"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M16 16l16 16M32 16L16 32"/></svg></button><video controls playsinline preload="none"></video></dialog>
-<script src="season.js?v=3"></script>
+<script src="season.js?v=4"></script>
 <script src="depth.js?v=6"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "340a94c2b6984a4caccef1588be2ae4b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
