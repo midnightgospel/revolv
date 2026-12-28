@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-apple-music="soon">
+<!-- When Apple Music reaches testers, change "soon" to "out" on the line above: every mention on the page follows.
+     share.jpg, the picture for shared links, has "Android and Apple Music coming really soon" drawn into it and needs a new one then.
+     Update the build number in the updates section too. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>revolv.</title>
-<meta name="description" content="A free music, podcast and radio player for iPhone and iPad. Android and Apple Music are coming soon.">
+<meta name="description" content="A free music, podcast and radio player for iPhone and iPad. Made by a music lover, shaped by a community of them.">
 <link rel="canonical" href="https://revolvmusic.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="revolv.">
 <meta property="og:url" content="https://revolvmusic.app/">
 <meta property="og:title" content="revolv.">
-<meta property="og:description" content="A free music, podcast and radio player for iPhone and iPad. Android and Apple Music are coming soon.">
+<meta property="og:description" content="A free music, podcast and radio player for iPhone and iPad. Made by a music lover, shaped by a community of them.">
 <meta property="og:image" content="https://revolvmusic.app/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
@@ -28,7 +31,8 @@
 <div class="words">
 <h1 class="wordmark">revolv<span>.</span></h1>
 <p class="lead">Your music, podcasts and radio in one player for iPhone and iPad.</p>
-<p class="quiet">Revolv is free and always will be. It’s in testing, not on the App Store yet. Android and Apple Music are coming soon.</p>
+<p class="tagline">Made by a music lover, shaped by a community of them.</p>
+<p class="quiet">Revolv is free and always will be. It’s in testing, not on the App Store yet. <span class="am-soon">Android and Apple Music are coming really soon.</span><span class="am-out">It works with Apple Music, and Android is coming really soon.</span></p>
 <p class="go-on"><a class="join" href="https://testflight.apple.com/join/vsAPkGUe">join the beta</a><a class="new" href="#updates">what’s new</a></p>
 </div>
 <div class="rig">
@@ -40,33 +44,36 @@
 <li class="miss accent"><h2>miss<br>this look?<br>so did i</h2></li>
 <li class="live phone-tile"><div class="card"><div class="side" role="img" aria-label="Revolv’s start screen on a phone"></div><div class="side rear" aria-hidden="true"></div></div></li>
 <li class="live cover-tile" aria-hidden="true"><div class="card"><div class="side"></div><div class="side rear"></div></div></li>
-<li class="green"><a href="#updates"><strong>Android and Apple Music coming soon</strong></a></li>
-<li class="live wide orange"><div class="card"><div class="side"><h2>your collection</h2><p>Play the files on your device, or stream from your own Jellyfin, Navidrome, Subsonic or Emby server.</p></div><div class="side rear covers" aria-hidden="true"></div></div></li>
+<li class="green"><a href="#updates"><strong><span class="am-soon">Android and Apple Music coming really soon</span><span class="am-out">works with Apple Music, Android coming really soon</span></strong></a></li>
+<li class="live wide orange"><div class="card"><div class="side"><h2>your collection</h2><p>Files on your iPhone or iPad, music synced from your Mac or PC, or streamed from your own Jellyfin, Emby or Navidrome/Subsonic server.</p></div><div class="side rear covers" aria-hidden="true"></div></div></li>
 <li class="film"><a href="video/revolv.mp4?v=2"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="label"><strong>see it move</strong><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M19 15l15 9-15 9z"/></svg></span></a></li>
 <li class="live violet"><div class="card"><div class="side"><h2>podcasts</h2><p>New episodes from the shows you follow.</p></div><div class="side rear shows" aria-hidden="true"></div></div></li>
 <li class="live icon" aria-hidden="true"><div class="card"><div class="side"><i class="tint"></i></div><div class="side rear one"></div></div></li>
 <li class="live"><div class="card"><div class="side"><h2>radio</h2><p>Stations from around the world, built in.</p></div><div class="side rear bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></li>
 <li class="teal"><h2>offline</h2><p>Download music and episodes to keep on your device.</p></li>
-<li class="wide cobalt"><h2>widgets</h2><p>Live tiles for your home screen.</p></li>
-<li class="wide"><h2>sound</h2><p>FLAC and other lossless files, gapless playback, crossfade and an equalizer.</p></li>
+<li class="magenta"><h2>playlists</h2><p>Make your own, or set rules and let smart playlists fill themselves.</p></li>
+<li class="cobalt"><h2>widgets</h2><p>Live tiles for your home screen.</p></li>
+<li class="wide"><h2>sound</h2><p>Plays your original files, FLAC and ALAC included. A badge shows whether you’re hearing the original, an adjusted or a compressed version, plus the full signal path to your output.</p></li>
 <li class="wide"><h2>private</h2><p>No accounts, no ads, no tracking. I don’t collect anything about you or your music. <a href="privacy/">Read the privacy policy</a></p></li>
 </ul>
 <section class="updates" id="updates">
 <h2 class="heading">updates</h2>
 <p class="quiet">New in build 6 of the iPhone and iPad beta, December 2026.</p>
 <ul class="tiles">
+<li class="full cobalt am-out"><h3>works with Apple Music</h3><p>Play your Apple Music library in Revolv on iPhone and iPad. You’ll need an Apple Music subscription.</p></li>
 <li class="wide magenta"><h3>meet your dj</h3><p>A host now talks between songs when you play a DJ mix. It’s on by default and introduces itself on the first one. You can turn it off in dj settings.</p></li>
 <li><h3>artists, A&nbsp;to&nbsp;Z</h3><p>The songs on an artist’s page are in alphabetical order.</p></li>
 <li><h3>quality</h3><p>With a music server, Wi-Fi, cellular and downloads each get their own setting.</p></li>
 </ul>
-<h3 class="soon">coming soon</h3>
+<h3 class="soon">coming really soon</h3>
 <ul class="tiles">
 <li class="wide green"><h3>Android</h3><p>Revolv is coming to Android phones. I’m testing it now.</p></li>
-<li class="wide cobalt"><h3>Apple Music</h3><p>Play your Apple Music library in Revolv on iPhone and iPad. You’ll need an Apple Music subscription.</p></li>
+<li class="wide cobalt am-soon"><h3>Apple Music</h3><p>Play your Apple Music library in Revolv on iPhone and iPad. You’ll need an Apple Music subscription.</p></li>
 </ul>
+<p class="quiet">Hear when new things are ready, and help decide what comes next, <a href="https://discord.gg/zj6SfHBpSa">on the Discord</a>.</p>
 </section>
 <section class="show stage flip radio-host">
-<div class="words"><h2>dj mode <small class="labs">labs</small></h2><p>It keeps your music going, and your host talks between songs with facts about what’s playing. Hosts change with the time of day, and their voices are made on your device.</p><div class="onair"><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><q aria-live="polite">Marlowe Quay recorded this next one in a lighthouse.</q></div></div>
+<div class="words"><h2>dj mode <small class="labs">labs</small></h2><p>Start a mix and a host talks between songs, like the radio, but it’s all your music. Hosts change with the time of day, and the voice runs entirely on your device. It’s experimental, and you can change the voice, how often it talks, or turn it off.</p><div class="onair"><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><q aria-live="polite">Marlowe Quay recorded this next one in a lighthouse.</q></div></div>
 <div class="rig">
 <div class="host morning"><button type="button" data-host="morning" data-line="Good morning. That was slow current, by Marlowe Quay." aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M14 34a10 10 0 0 1 20 0M24 10v6M8 18l4 4M40 18l-4 4M12 41h24"/></svg><span>the morning host<small>until noon</small></span></button></div>
 <div class="host day"><button type="button" data-host="day" data-line="Marlowe Quay recorded this next one in a lighthouse." aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><span>the daytime host<small>until 9 PM</small></span></button></div>
@@ -74,14 +81,14 @@
 </div>
 </section>
 <section class="show stage">
-<div class="words"><h2>your covers</h2><p>The album wall fills the screen with your covers. Open an album and the art stays big.</p></div>
+<div class="words"><h2>your covers</h2><p>Cover your screen in your own album art with the cover wall. Open an album and the art stays big.</p></div>
 <div class="rig">
 <div class="phone back"><div class="face"><img src="shots/album.webp" width="640" height="1391" alt="An album page with a large cover and its songs" loading="lazy"><i class="tint" style="--m:url(shots/album-tint.webp)"></i></div></div>
 <div class="phone front"><div class="face"><div class="scr wallrows" aria-hidden="true"><i></i></div><img src="shots/wall-over.webp" width="640" height="1391" alt="A wall of album covers filling the screen" loading="lazy"><i class="tint" style="--m:url(shots/wall-tint.webp)"></i></div></div>
 </div>
 </section>
 <section class="show stage flip">
-<div class="words"><h2>artists and booklets</h2><p>Artist pages have a big picture and a bio to read while you listen, next to their albums and songs. Booklets open page by page.</p></div>
+<div class="words"><h2>like holding the CD or vinyl</h2><p>Flip through the booklet when your album has one. Artist photos and bios, big cover art and synced lyrics, so you can get lost in an album again.</p></div>
 <div class="rig">
 <div class="phone back"><div class="face"><img src="shots/booklet.webp" width="640" height="1391" alt="An album booklet open on an illustrated page" loading="lazy"><i class="tint" style="--m:url(shots/booklet-tint.webp)"></i><div class="scr book" aria-hidden="true"><div class="track"><i class="leaf" style="left:calc(var(--u)*0);background-position:0% 0"></i><i class="leaf" style="left:calc(var(--u)*589);background-position:20% 0"></i><i class="leaf" style="left:calc(var(--u)*1178);background-position:40% 0"></i><i class="leaf" style="left:calc(var(--u)*1767);background-position:60% 0"></i><i class="leaf" style="left:calc(var(--u)*2356);background-position:80% 0"></i><i class="leaf" style="left:calc(var(--u)*2945);background-position:100% 0"></i><i class="disc"></i></div><b class="kind">booklet</b><b class="count">2 / 7</b><p class="tabs"><span class="on">booklet</span><span>back</span><span>disc</span></p></div></div></div>
 <div class="phone front"><div class="face"><img src="shots/artist.webp" width="640" height="1391" alt="An artist page with a dimmed picture behind the newest album, songs and a bio" loading="lazy"><i class="tint" style="--m:url(shots/artist-tint.webp)"></i><div class="scr bio" aria-hidden="true"><i></i></div></div></div>
@@ -95,7 +102,7 @@
 </div>
 </section>
 <section class="show stage flip picker">
-<div class="words"><h2>your <span>color</span></h2><p>Pick one on the phone and the whole app follows.</p></div>
+<div class="words"><h2>make it <span>yours</span></h2><p>Pick your accent color and put things in the order you like. There are turnstile animations, pivots, and tiles that tilt under your finger. Try a color on the phone.</p></div>
 <div class="rig">
 <div class="phone back"><div class="face"><img src="shots/podcasts.webp" width="640" height="1391" alt="The podcast feed with the newest episodes" loading="lazy"><i class="tint" style="--m:url(shots/podcasts-tint.webp)"></i></div></div>
 <div class="phone front"><div class="face"><img src="shots/color.webp" width="640" height="1391" alt="The color picker with twenty accent colors" loading="lazy"><i class="tint" style="--m:url(shots/color-tint.webp)"></i><b class="pick" aria-hidden="true"></b><div class="swatches" role="group" aria-label="Accent color" hidden><button type="button" data-color="#A4C400" aria-label="lime" aria-pressed="false"></button><button type="button" data-color="#60A917" aria-label="green" aria-pressed="false"></button><button type="button" data-color="#008A00" aria-label="emerald" aria-pressed="false"></button><button type="button" data-color="#00ABA9" aria-label="teal" aria-pressed="false"></button><button type="button" data-color="#1BA1E2" aria-label="cyan" aria-pressed="true"></button><button type="button" data-color="#1F74FF" aria-label="cobalt" aria-pressed="false"></button><button type="button" data-color="#9147FF" aria-label="indigo" aria-pressed="false"></button><button type="button" data-color="#AA00FF" aria-label="violet" aria-pressed="false"></button><button type="button" data-color="#F472D0" aria-label="pink" aria-pressed="false"></button><button type="button" data-color="#D80073" aria-label="magenta" aria-pressed="false"></button><button type="button" data-color="#A20025" aria-label="crimson" aria-pressed="false"></button><button type="button" data-color="#E51400" aria-label="red" aria-pressed="false"></button><button type="button" data-color="#FA6800" aria-label="orange" aria-pressed="false"></button><button type="button" data-color="#F0A30A" aria-label="amber" aria-pressed="false"></button><button type="button" data-color="#E3C800" aria-label="yellow" aria-pressed="false"></button><button type="button" data-color="#825A2C" aria-label="brown" aria-pressed="false"></button><button type="button" data-color="#6D8764" aria-label="olive" aria-pressed="false"></button><button type="button" data-color="#647687" aria-label="steel" aria-pressed="false"></button><button type="button" data-color="#76608A" aria-label="mauve" aria-pressed="false"></button><button type="button" data-color="#87794E" aria-label="taupe" aria-pressed="false"></button></div></div></div>
@@ -116,14 +123,15 @@
 </div>
 </section>
 <p class="quiet small">The artists, albums and shows in these pictures are made up.</p>
-<h2 class="heading">get involved</h2>
+<h2 class="heading">help shape revolv</h2>
+<p class="invite">It’s just me building this, so your ideas really do decide what comes next. The community is small right now, so getting in early means having a real say.</p>
 <ul class="tiles contact">
 <li class="full accent"><a href="https://testflight.apple.com/join/vsAPkGUe"><span>join the beta</span>Try Revolv on your iPhone or iPad with TestFlight, Apple’s app for trying apps early.</a></li>
-<li class="wide"><a href="https://discord.gg/zj6SfHBpSa"><span>discord</span>Report bugs, share ideas and chat with other testers.</a></li>
+<li class="wide violet"><a href="https://discord.gg/zj6SfHBpSa"><span>join the Discord</span>Tell me what’s missing, vote with your complaints and report bugs straight to me.</a></li>
 <li class="wide"><a href="mailto:support@revolvmusic.app"><span>email</span>support@revolvmusic.app</a></li>
 </ul>
 </main>
-<footer><a href="#updates">updates</a><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a><p>An indie project, built with help from AI.</p></footer>
+<footer><a href="#updates">updates</a><a href="privacy/">privacy</a><a href="https://discord.gg/zj6SfHBpSa">discord</a><a href="mailto:support@revolvmusic.app">email</a><p>I designed Revolv, directed it and tested it myself, but most of the code was written with AI.</p></footer>
 <dialog class="screen" aria-label="The Revolv video"><button type="button" aria-label="close"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M16 16l16 16M32 16L16 32"/></svg></button><video controls playsinline preload="none"></video></dialog>
 <script src="season.js?v=3"></script>
 <script src="depth.js?v=6"></script>
