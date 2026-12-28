@@ -249,3 +249,4 @@ footer p{margin:12px 0 0}
 @media(max-width:400px){.green strong{font-size:22px}}
 .tagline{font-size:22px;line-height:1.35;margin:0 0 16px}
 .invite{font-size:20px;color:#c8c8c8;max-width:34em;margin:16px 0 0}
+.updates .quiet+.quiet{margin-top:12px}
