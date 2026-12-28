@@ -25,7 +25,7 @@
 .dot .spark{left:50%;top:calc(50% + .345em);width:1.3em;height:1.3em;margin:-.65em 0 0 -.65em}
 .updates .spark{right:0;bottom:100%;width:300px;height:190px}
 .updates .tiles{position:relative}
-@media(max-width:760px){.updates .spark{width:140px;height:112px}.updates .quiet{max-width:calc(100% - 130px)}}
+@media(max-width:760px){.updates .spark{width:140px;height:112px}.updates:has(.spark) .quiet{max-width:calc(100% - 130px)}}
 .sky.calm{position:absolute}
 .strand .lights{top:-6px}
 .strand + .tiles{margin-top:84px}
