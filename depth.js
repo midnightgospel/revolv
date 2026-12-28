@@ -224,6 +224,46 @@
   screen.addEventListener('click', e => { if (e.target === screen) screen.close() })
   screen.addEventListener('close', () => { full.pause(); roll() })
 
+  // The gallery: the arrows move the row, and a tap opens that screen full size in a row that swipes too.
+  // Without this file the screens are plain links to the pictures.
+  const shelf = document.querySelector('.shelf'), viewer = document.querySelector('.viewer'), reel = viewer.querySelector('.reel')
+  const glide = () => still.matches ? 'instant' : 'smooth'
+  const arrows = (row, [back, on], step) => {
+    const mark = () => {
+      back.disabled = row.scrollLeft < 8
+      on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8
+    }
+    back.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: glide() }))
+    on.addEventListener('click', () => row.scrollBy({ left: step(), behavior: glide() }))
+    row.addEventListener('scroll', mark, { passive: true })
+    new ResizeObserver(mark).observe(row)
+  }
+  const steps = document.querySelector('.steps'), links = [...shelf.querySelectorAll('a')]
+  steps.hidden = false
+  arrows(shelf, steps.children, () => links[1].getBoundingClientRect().left - links[0].getBoundingClientRect().left)
+  arrows(reel, viewer.querySelectorAll('.prev, .next'), () => reel.clientWidth)
+  const spot = () => Math.round(reel.scrollLeft / reel.clientWidth)
+  let current = 0
+  reel.addEventListener('scroll', () => { current = spot() }, { passive: true })
+  links.forEach((a, i) => a.addEventListener('click', e => {
+    if (!viewer.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    viewer.showModal()
+    reel.scrollTo({ left: i * reel.clientWidth, behavior: 'instant' })
+    current = i
+    reel.focus({ preventScroll: true })
+  }))
+  viewer.addEventListener('keydown', e => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+    if (!by) return
+    e.preventDefault()
+    reel.scrollBy({ left: by * reel.clientWidth, behavior: glide() })
+  })
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close())
+  // A tap beside the picture closes it, like the video. Focus goes back to the screen last looked at.
+  viewer.addEventListener('click', e => { if (e.target.matches('figure')) viewer.close() })
+  viewer.addEventListener('close', () => links[current].focus())
+
   // Turnstile: words and tiles swing in from their left edge as they arrive.
   if (!still.matches) {
     const arrive = new IntersectionObserver(l => {
@@ -235,7 +275,7 @@
         e.target.addEventListener('animationend', a => { if (a.target === e.target) e.target.classList.remove('turn') })
       }
     }, { threshold: .15 })
-    document.querySelectorAll('.words > *, .tiles li, .heading').forEach(e => { e.classList.add('wait'); arrive.observe(e) })
+    document.querySelectorAll('.words > *, .tiles li, .heading, .shelf li').forEach(e => { e.classList.add('wait'); arrive.observe(e) })
   }
 
   // Try an accent color on the page. Nothing is saved.
