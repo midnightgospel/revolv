@@ -14,8 +14,8 @@
 <div class="policy">
 <a class="home" href="../">revolv<span>.</span></a>
 <h1>privacy</h1>
-<p class="quiet">Last updated December 28, 2026</p>
-<p>Revolv is a music, podcast and radio player for iPhone and iPad, with Apple Watch and CarPlay support. It has no accounts, ads, analytics or tracking. The app doesn’t send the developer any information about you, your music or what you play. The one exception is Apple’s TestFlight, described below.</p>
+<p class="quiet">Last updated December 29, 2026</p>
+<p>Revolv is a music, podcast and radio player for iPhone and iPad, with Apple Watch and CarPlay support. An Android version is in testing, and what’s different there is <a href="#android">listed below</a>. Revolv has no accounts, ads, analytics or tracking. The app doesn’t send the developer any information about you, your music or what you play. The one exception is Apple’s TestFlight, described below.</p>
 
 <h2>what stays on your device</h2>
 <ul>
@@ -34,7 +34,7 @@
 <p>Apple Music is off unless you turn it on. When it’s on, your device asks whether Revolv may use Apple Music and your media library. Revolv uses that to show your library, search the catalog and play songs. Apple receives those searches and what you play, under its own privacy policy. Revolv’s developer can’t see any of it.</p>
 
 <h2>other services Revolv contacts</h2>
-<p>To show artwork, bios, lyrics, podcasts and radio, Revolv asks public services directly from your device. This also applies to music on your server. A request includes what is being looked up, such as an artist, album or song name, and, like any internet connection, your IP address. Requests don’t include your name or any account.</p>
+<p>To show artwork, bios, lyrics, podcasts and radio, Revolv asks public services directly from your device. This also applies to music on your server and songs you play from Apple Music. A request includes what is being looked up, such as an artist, album or song name, and, like any internet connection, your IP address. Requests don’t include your name or any account.</p>
 <ul>
 <li><strong>Artist photos, album covers and booklets:</strong> Fanart.tv, Cover Art Archive and Internet Archive, Wikimedia Commons and Openverse.</li>
 <li><strong>Artist details, bios and related artists:</strong> MusicBrainz, Wikidata, Wikipedia and ListenBrainz.</li>
@@ -47,8 +47,21 @@
 <p>Revolv reads the region from your device’s settings. It never asks for your location. Some radio stations and podcasts only offer unencrypted connections, so others on your network may be able to see that you’re playing them.</p>
 <p>Each service handles requests under its own privacy policy.</p>
 
+<h2 id="android">on Android</h2>
+<p>Everything above applies to the Android version too, except for these differences:</p>
+<ul>
+<li>Apple Music, music synced from a computer and the Apple Watch app are only on iPhone and iPad.</li>
+<li>If you turn on the music on your phone, Android asks whether Revolv may read your audio files. Revolv only reads them. It never changes them.</li>
+<li>Your music server sign-in is encrypted with a key kept in your phone’s Android Keystore, instead of the Keychain.</li>
+<li>Jellyfin and Emby servers also get your phone’s model name, so you can recognize it in their list of devices.</li>
+<li>Android doesn’t ask before an app uses your local network. Revolv still uses it only to reach your server.</li>
+<li>Android’s backups and moves to a new phone leave out everything in Revolv, including playlists, settings, history and your sign-in.</li>
+<li>Google Images opens in your web browser instead of inside Revolv.</li>
+<li>Deleting Revolv also removes the saved sign-in.</li>
+</ul>
+
 <h2>test versions</h2>
-<p>If you use Revolv through TestFlight, Apple collects crash reports, usage information and any feedback you send, and shares them with the developer to fix problems. Apple’s TestFlight terms and privacy policy apply.</p>
+<p>If you use Revolv through TestFlight, Apple collects crash reports, usage information and any feedback you send, and shares them with the developer to fix problems. Apple’s TestFlight terms and privacy policy apply. The Android test version doesn’t send crash reports or usage information.</p>
 
 <h2>this website</h2>
 <p>This site uses Cloudflare Web Analytics to count visits anonymously, with no cookies and no tracking across sites. It counts things like which page was opened, the site that linked to it and how fast it loaded. Cloudflare receives your IP address with that request and says it doesn’t store it. The site has no forms. It is hosted on GitHub Pages, and GitHub may log visitors’ IP addresses for security.</p>
