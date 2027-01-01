@@ -1,10 +1,10 @@
-// Snow and lights through December 31, 2026, fireworks, confetti and sparklers January 1 to 3, 2027, by the visitor's own clock.
+// Snow and lights through December 30, 2026, fireworks, confetti and sparklers December 31 to January 3, 2027, by the visitor's own clock.
 // After that this file does nothing. To see another day, add ?day=2027-01-01 to the address.
 (() => {
   const asked = /^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('day') || '')
   const now = asked ? new Date(asked[1], asked[2] - 1, asked[3], 12) : new Date()
   const from = (y, m, d) => now >= new Date(y, m - 1, d)
-  const party = from(2027, 1, 1)
+  const party = from(2026, 12, 31)
   if (!from(2026, 12, 1) || from(2027, 1, 4)) return
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
