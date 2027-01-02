@@ -163,8 +163,8 @@
   setInterval(() => {
     beat++
     if (moves(playing)) {
-      at = (at + 1) % 219
-      playing.style.setProperty('--t', at / 219)
+      at = (at + 1) % 217
+      playing.style.setProperty('--t', at / 217)
       playing.lastElementChild.textContent = Math.floor(at / 60) + ':' + String(at % 60).padStart(2, '0')
     }
     if (beat % 3 === 0 && moves(book)) {
@@ -226,7 +226,7 @@
 
   // The gallery: the arrows move the row, and a tap opens that screen full size in a row that swipes too.
   // Without this file the screens are plain links to the pictures.
-  const shelf = document.querySelector('.shelf'), viewer = document.querySelector('.viewer'), reel = viewer.querySelector('.reel')
+  const shelves = [...document.querySelectorAll('.shelf')], viewer = document.querySelector('.viewer'), reel = viewer.querySelector('.reel')
   const glide = () => still.matches ? 'instant' : 'smooth'
   const arrows = (row, [back, on], step) => {
     const mark = () => {
@@ -238,9 +238,20 @@
     row.addEventListener('scroll', mark, { passive: true })
     new ResizeObserver(mark).observe(row)
   }
-  const steps = document.querySelector('.steps'), links = [...shelf.querySelectorAll('a')]
-  steps.hidden = false
-  arrows(shelf, steps.children, () => links[1].getBoundingClientRect().left - links[0].getBoundingClientRect().left)
+  for (const shelf of shelves) {
+    const steps = shelf.closest('.look').querySelector('.steps'), first = shelf.children
+    if (!steps) continue
+    steps.hidden = false
+    arrows(shelf, steps.children, () => first[1].getBoundingClientRect().left - first[0].getBoundingClientRect().left)
+  }
+  const links = [...document.querySelectorAll('.shelf a')]
+  for (const a of links) {
+    const figure = document.createElement('figure'), image = a.querySelector('img').cloneNode(), words = document.createElement('figcaption'), name = document.createElement('strong')
+    name.textContent = a.querySelector('span').firstChild.textContent.trim()
+    words.append(name, a.dataset.note)
+    figure.append(image, words)
+    reel.append(figure)
+  }
   arrows(reel, viewer.querySelectorAll('.prev, .next'), () => reel.clientWidth)
   const spot = () => Math.round(reel.scrollLeft / reel.clientWidth)
   let current = 0
