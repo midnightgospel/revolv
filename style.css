@@ -82,7 +82,8 @@ transform:rotateX(calc(14deg + var(--p)*14deg - var(--y)*4deg)) rotateY(calc(-30
 .held>*{cursor:grabbing}
 .host button{pointer-events:auto}
 .rig img{pointer-events:none}
-.face{position:relative;height:100%;padding:10px;border-radius:calc(var(--w)*.185);background:#050506;box-shadow:inset 0 0 0 1.5px #8d9095,inset 0 0 0 4px #17181a}
+/* A layer of its own: without it Safari draws whatever moves on a screen behind that screen, which goes black. */
+.face{position:relative;transform:translateZ(0);height:100%;padding:10px;border-radius:calc(var(--w)*.185);background:#050506;box-shadow:inset 0 0 0 1.5px #8d9095,inset 0 0 0 4px #17181a}
 .face img{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.185 - 10px)}
 .face .tint{position:absolute;inset:10px;border-radius:calc(var(--w)*.185 - 10px);background:var(--accent);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .pick{--col:0;--row:1;position:absolute;width:calc((100% - 20px)*.209);height:calc((100% - 20px)*.0835);left:calc(10px + (100% - 20px)*(.0547 + var(--col)*.2279));top:calc(10px + (100% - 20px)*(.2415 + var(--row)*.0923));border:2px solid #fff}
