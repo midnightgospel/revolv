@@ -240,6 +240,7 @@
   }
   for (const shelf of shelves) {
     const steps = shelf.closest('.look').querySelector('.steps'), first = shelf.children
+    if (!steps) continue
     steps.hidden = false
     arrows(shelf, steps.children, () => first[1].getBoundingClientRect().left - first[0].getBoundingClientRect().left)
   }
